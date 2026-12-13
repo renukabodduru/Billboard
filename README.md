@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # LedgerLens — AI-Powered Receipt Intelligence & Expense Management SaaS
 
 LedgerLens is a production-oriented SaaS platform for automated receipt extraction, historical multi-currency conversion, deterministic validation, spending policy enforcement, expense splitting, grounded AI spending analytics, and audit-ready CSV/PDF reporting.
@@ -55,12 +54,3 @@ LedgerLens is a production-oriented SaaS platform for automated receipt extracti
    npm run dev
    ```
 
-## Deployment Checklist
-
-- Provision Neon production branch & apply `neon/migrations/001_initial_schema.sql`.
-- Set `NODE_ENV=production`, `NEXT_PUBLIC_APP_URL`, `DATABASE_URL`, `AUTH_SECRET` (32+ random bytes), `GEMINI_API_KEY`, and integration secrets in your hosting provider (e.g. Vercel / Node container).
-- Note on file storage: local filesystem storage (`storage/receipts/`) works on persistent Node/VM/Docker volumes; for multi-instance ephemeral serverless hosting, swap `src/lib/storage.ts` to an S3/R2/Neon Object Storage adapter.
-- Configure Telegram webhook (`https://<domain>/api/webhooks/telegram`) with `secret_token = TELEGRAM_WEBHOOK_SECRET`, and inbound email webhook (`https://<domain>/api/webhooks/email`) with `x-webhook-secret = INBOUND_EMAIL_WEBHOOK_SECRET`.
-=======
-# Billboard
->>>>>>> b53015b00903e3f6804b8d09ec65ee14a0c31c68
