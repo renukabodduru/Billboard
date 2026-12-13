@@ -2,14 +2,18 @@
 
 LedgerLens is a production-oriented SaaS platform for automated receipt extraction, historical multi-currency conversion, deterministic validation, spending policy enforcement, expense splitting, grounded AI spending analytics, and audit-ready CSV/PDF reporting.
 
-## Tech Stack
 
-- **Frontend:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, `shadcn/ui`, Recharts, Lucide Icons
-- **Backend:** Next.js Route Handlers & Server Components (`src/app/api/**`)
-- **Database:** Neon Serverless PostgreSQL (`pg` + parameterized queries + PostgreSQL RLS)
-- **Auth & Security:** `bcryptjs`, `jose` HS256 HTTP-only cookies, SHA-256 password reset tokens, timing-safe webhook secret verification
-- **AI & Parsing:** `@google/genai` (structured JSON), `tesseract.js`, `unpdf`, `mailparser`
-- **FX & Exports:** Frankfurter Historical FX API, `jspdf` + `jspdf-autotable`, RFC 4180 CSV generator
+## **Tech Stack**
+
+- **Frontend:** Next.js, React, TypeScript, Tailwind CSS – used to build the website and its user interface.
+- **Backend:** Next.js – handles user requests and application logic.
+- **Database:** Neon PostgreSQL – stores user accounts and application data.
+- **Authentication:** bcryptjs and jose – used for password security and user login sessions.
+- **AI & OCR:** Google Gemini API and Tesseract.js – used to extract and process information from receipts.
+- **PDF & Email Processing:** unpdf and mailparser – used to read PDF documents and email content.
+- **Currency Conversion:** Frankfurter API – used to convert currencies.
+- **Exports:** jsPDF and CSV – used to download reports and data.
+
 
 ## Local Setup & Commands
 
