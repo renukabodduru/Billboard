@@ -1,3 +1,5 @@
+import os from "node:os";
+
 export interface OcrExtractionResult {
   text: string;
   method: "pdf-text" | "tesseract" | "none";
@@ -47,19 +49,23 @@ export async function extractDocumentText(
       return {
         text: "",
         method: "none",
-        warning: `PDF text extraction skipped: ${
-          error instanceof Error ? error.message : "unknown error"
-        }`,
+        warning: `PDF text extraction skipped: ${error instanceof Error ? error.message : "unknown error"
+          }`,
       };
     }
   }
 
   if (mimeType.startsWith("image/")) {
+    if (process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME) {
+      return { text: "", method: "none" };
+    }
     try {
       const { createWorker } = await import("tesseract.js");
       const text = await withTimeout(
         (async () => {
-          const worker = await createWorker("eng");
+          const worker = await createWorker("eng", undefined, {
+            cachePath: os.tmpdir(),
+          });
           try {
             const {
               data: { text: recognized },
@@ -83,9 +89,8 @@ export async function extractDocumentText(
       return {
         text: "",
         method: "none",
-        warning: `Image OCR unavailable (${
-          error instanceof Error ? error.message : "unknown error"
-        }); relying on Gemini vision.`,
+        warning: `Image OCR unavailable (${error instanceof Error ? error.message : "unknown error"
+          }); relying on Gemini vision.`,
       };
     }
   }

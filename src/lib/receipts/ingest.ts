@@ -79,6 +79,13 @@ export async function ingestReceiptBuffer(params: {
       );
 
       await client.query(
+        `insert into public.receipt_blobs (receipt_id, user_id, content)
+         values ($1, $2, $3)
+         on conflict (receipt_id) do update set content = excluded.content`,
+        [receiptId, userId, buffer]
+      );
+
+      await client.query(
         `insert into public.processing_logs (receipt_id, user_id, stage, status, message, metadata)
          values ($1, $2, 'upload', 'succeeded', $3, $4::jsonb)`,
         [

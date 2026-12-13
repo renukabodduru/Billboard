@@ -4,7 +4,7 @@ import { withUserDb } from "@/lib/db";
 import { isBackendConfigured } from "@/lib/env";
 import { processReceiptExtraction } from "@/lib/receipts/pipeline";
 import { normalizeReceiptRow } from "@/lib/receipts/queries";
-import { readPrivateReceiptFile } from "@/lib/storage";
+import { loadReceiptFileBuffer } from "@/lib/storage";
 import type { Receipt } from "@/types/database";
 
 const UUID_REGEX =
@@ -44,7 +44,11 @@ export async function POST(
   }
 
   try {
-    const buffer = await readPrivateReceiptFile(receipt.file_path);
+    const buffer = await loadReceiptFileBuffer({
+      userId: user.id,
+      receiptId: receipt.id,
+      filePath: receipt.file_path,
+    });
     const updated = await processReceiptExtraction({
       userId: user.id,
       receiptId: receipt.id,

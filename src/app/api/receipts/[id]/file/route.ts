@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
 import { withUserDb } from "@/lib/db";
 import { isBackendConfigured } from "@/lib/env";
-import { readPrivateReceiptFile } from "@/lib/storage";
+import { loadReceiptFileBuffer } from "@/lib/storage";
 
 const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -47,7 +47,11 @@ export async function GET(
   }
 
   try {
-    const fileBuffer = await readPrivateReceiptFile(record.file_path);
+    const fileBuffer = await loadReceiptFileBuffer({
+      userId: user.id,
+      receiptId: id,
+      filePath: record.file_path,
+    });
     const safeDownloadName = record.file_name.replace(/"/g, "");
     return new NextResponse(new Uint8Array(fileBuffer), {
       status: 200,
